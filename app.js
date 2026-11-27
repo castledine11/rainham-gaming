@@ -159,7 +159,7 @@
     const endY = target.top - box.height / 2;
     const disc = console.media.includes('disc');
     const turn = disc ? 360 : 0;
-    const finalScale = console.id === 'wii' ? 'scale(.12,.7)' : console.id === 'ps4' || console.id === 'ps2' ? 'scale(.65,.08)' : 'scale(.65,.04)';
+    const finalScale = console.id === 'wii' ? 'scale(.12,.7)' : ['ps2', 'ps3', 'ps4', 'xbox-one'].includes(console.id) ? 'scale(.65,.08)' : 'scale(.65,.04)';
     const animation = media.animate([
       { transform: `translate(${x}px,${y}px) scale(.8) rotate(-12deg)`, opacity: 0, offset: 0 },
       { transform: `translate(${x}px,${y - 20}px) scale(1) rotate(-8deg)`, opacity: 1, offset: .12 },
@@ -283,7 +283,20 @@
   }
 
   function renderCatalogue() {
-    $('catalogue-grid').innerHTML = games.map(game => `<li data-category="${game.category}" data-tournament="${Boolean(game.tournament)}"><button type="button" class="catalogue-card" data-load="${game.id}" aria-label="Preview ${escape(game.title)}${game.tournament ? `, ${escape(game.tournament)}` : ''}"><span class="catalogue-cover"><img src="${game.cover}" alt="" width="58" height="78" loading="lazy"></span><span class="catalogue-copy"><strong>${escape(game.title)}</strong><small>${escape(systems.get(game.console).short)} · ${escape(game.genre)}</small>${game.tournament ? `<span class="catalogue-badge">${icon('trophy')}${game.id === 'wii-sports' ? 'Bowling tournament' : 'Tournament game'}</span>` : ''}</span></button></li>`).join('');
+    $('catalogue-grid').innerHTML = games.map(game => `<li data-category="${game.category}" data-tournament="${Boolean(game.tournament)}" data-general-play="${Boolean(game.generalPlay)}"><button type="button" class="catalogue-card" data-load="${game.id}" aria-label="Preview ${escape(game.title)}${game.tournament ? `, ${escape(game.tournament)}` : ''}"><span class="catalogue-cover"><img src="${game.cover}" alt="" width="58" height="78" loading="lazy"></span><span class="catalogue-copy"><strong>${escape(game.title)}</strong><small>${escape(systems.get(game.console).short)} · ${escape(game.genre)}</small>${game.tournament ? `<span class="catalogue-badge">${icon('trophy')}Tournament game${game.generalPlay ? ' · also general play' : ''}</span>` : '<span class="catalogue-play">General play</span>'}</span></button></li>`).join('');
+    $('game-count').textContent = `${games.length} games`;
+    $('room-count').textContent = `${consoles.length} consoles. ${games.length} games.`;
+  }
+
+  function filterCatalogue(filter) {
+    let count = 0;
+    $('filters').querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item.dataset.filter === filter)));
+    $('catalogue-grid').querySelectorAll('li').forEach(item => {
+      const matches = filter === 'all' || (filter === 'tournaments' ? item.dataset.tournament === 'true' : filter === 'general' ? item.dataset.generalPlay === 'true' : item.dataset.category === filter);
+      item.hidden = !matches;
+      if (matches) count++;
+    });
+    $('game-count').textContent = `${count} ${count === 1 ? 'game' : 'games'}`;
   }
 
   $('console-nav').addEventListener('click', event => {
@@ -307,18 +320,13 @@
   document.addEventListener('click', event => {
     const button = event.target.closest('[data-load]');
     if (button) loadGame(button.dataset.load, button, true);
+    const filterLink = event.target.closest('[data-show-filter]');
+    if (filterLink) filterCatalogue(filterLink.dataset.showFilter);
   });
   $('filters').addEventListener('click', event => {
     const button = event.target.closest('[data-filter]');
     if (!button) return;
-    const filter = button.dataset.filter;
-    let count = 0;
-    $('filters').querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    $('catalogue-grid').querySelectorAll('li').forEach(item => {
-      item.hidden = !(filter === 'all' || (filter === 'tournaments' ? item.dataset.tournament === 'true' : item.dataset.category === filter));
-      if (!item.hidden) count++;
-    });
-    $('game-count').textContent = `${count} ${count === 1 ? 'game' : 'games'}`;
+    filterCatalogue(button.dataset.filter);
   });
   $('insert-game').addEventListener('click', () => loadGame(selected.id, null, true));
   $('retry-video').addEventListener('click', () => loadGame(selected.id));

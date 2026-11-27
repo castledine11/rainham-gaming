@@ -5,15 +5,16 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:game-on-20261229-1100-8fbdfe97
-DTSTAMP:20261019T213149Z
-DTSTART:20261229T110000Z
+DTSTAMP:20261127T120000Z
+DTSTART:20261229T120000Z
 DTEND:20261229T170000Z
 SUMMARY:Rainham Gaming - Gaming Fundraiser
-LOCATION:Location TBC
+LOCATION:Rainham Social Club\, Rainham\, ME8 7PJ
 DESCRIPTION:Gaming tournaments and activities supporting My Shining Star.\n
- Tuesday 29 December 2026. 11am-5pm UK time (GMT).\n
- Wii Sports Bowling / Mario Kart 8 / Street Fighter 2 tournaments.\n
- Plus 13 games / TCG trading / Beyblade / board games.\n
- Location to be confirmed. Tournament times and formats TBC.
+ Tuesday 29 December 2026\, 12pm–5pm UK time (GMT).\nEntry fee £3.\n28 g
+ ames across 10 consoles\; 14 tournament games. Killer Instinct is also ava
+ ilable for general play.\nCCGs and trading: Pokémon\, Magic: The Gatherin
+ g and Yu-Gi-Oh!\nBeyblade and board games. Tournament start times and form
+ ats TBC.
 END:VEVENT
 END:VCALENDAR

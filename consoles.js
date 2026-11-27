@@ -48,6 +48,21 @@ window.consoleArt = function (kind, suffix = 'main') {
       <circle cx="165" cy="36" r="4" fill="#bed4cf"/><circle cx="166" cy="36" r="1.5" fill="#83bd7d"/>
       <text x="182" y="118" font-family="Arial,sans-serif" font-size="20" fill="#809293">Wii</text>
       <path d="M147 146h153l20 14H130Z" fill="#c6d3d2"/>`,
+    ps3: `<ellipse cx="210" cy="155" rx="162" ry="11" fill="#000" opacity=".25"/>
+      <path d="M82 51q128-31 256 0l28 68-12 31H64l-11-31Z" fill="url(#${dark})" stroke="#17232b"/>
+      <path d="M82 51q128-31 256 0l21 57H61Z" fill="#37434b"/>
+      <path d="M53 119h313l-12 31H64Z" fill="#1b2730"/><path d="M72 122h178" stroke="#080f14" stroke-width="5" stroke-linecap="round"/>
+      <path d="M87 56q120-24 239 0" fill="none" stroke="#64717b" stroke-opacity=".6"/>
+      <text x="210" y="86" text-anchor="middle" font-size="24" fill="#adbbc5" font-family="Arial,sans-serif" letter-spacing="3">PS3</text>
+      <g fill="#090f14"><rect x="83" y="136" width="15" height="6" rx="1"/><rect x="106" y="136" width="15" height="6" rx="1"/></g>
+      <circle cx="330" cy="132" r="4" fill="#485a64"/><circle cx="344" cy="132" r="2" fill="#b3e996"/>`,
+    'xbox-one': `<ellipse cx="210" cy="155" rx="164" ry="11" fill="#000" opacity=".25"/>
+      <path d="M75 50h276l20 66H49Z" fill="#3b4750"/><path d="M49 116h322v34H49Z" fill="url(#${dark})"/>
+      <path d="M82 56h125l-3 53H61Z" fill="#26323a"/><path d="M217 56h128l15 53H214Z" fill="#48545c"/>
+      <g stroke="#26333b" stroke-width="3"><path d="M223 61h119m-119 7h121m-121 7h123m-123 7h125m-125 7h127m-127 7h129m-129 7h131"/></g>
+      <path d="M67 127h135" stroke="#091116" stroke-width="5" stroke-linecap="round"/>
+      <text x="219" y="139" font-size="10" fill="#c1cbd1" font-family="Arial,sans-serif" letter-spacing="1">XBOX ONE</text>
+      <circle cx="344" cy="134" r="7" fill="#b9d7b0"/><path d="m340 130 8 8m0-8-8 8" stroke="#263b2d" stroke-width="2"/>`,
     ps4: `<ellipse cx="210" cy="155" rx="164" ry="11" fill="#000" opacity=".25"/>
       <path d="M72 57h277l21 41H51Z" fill="#35404a"/><path d="M51 98h319l-15 23H39Z" fill="#1d2932"/>
       <path d="M57 107h305l-11 37H45Z" fill="#303d46"/><path d="M45 144h306l8 9H49Z" fill="#14232c"/>

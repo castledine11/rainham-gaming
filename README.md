@@ -1,86 +1,63 @@
-# Game On! — 29 December 2026
+# Rainham Gaming — 29 December 2026
 
-A complete green-and-purple redesign for the gaming fundraiser, ready for GitHub Pages. No build step, account, API key or paid service is required.
-
-## The new games room
-
-- Eight illustrated console stations, each connected to a CRT television.
-- Click a game cover to animate its cartridge, disc or game card into the console.
-- Short YouTube previews play inside the CRT, muted by default, with play/pause, sound and eject controls. Previews repeat unless reduced motion is enabled.
-- All 13 games have a synopsis, developer, publisher, genre and release year. Years refer to the first release on the console shown, rather than a particular country or the original arcade release.
-- Filter the full games list by fighting, racing, arcade/action, sports or tournaments. A game selected from the list loads into its console above.
-- Tournament badges appear in the game shelf, game details and catalogue.
-
-Console choices illustrate the games and do not promise particular hardware at the event. Rocket League uses promotional artwork; the other games use box art. Source links and video credits are included on the site.
+A static, green-and-purple event website for GitHub Pages. No build step or API key is required.
 
 ## Event details
 
-- Tuesday 29 December 2026, 11am–5pm, UK time.
-- Location TBC.
-- Wii Sports Bowling, Mario Kart 8 and Street Fighter 2 tournaments.
-- Pokémon and Magic: The Gathering trading, Beyblade and board games.
-- Fundraising for My Shining Star, with a link to the charity's official donation page.
+- Tuesday 29 December 2026, **12pm–5pm**, UK time (GMT).
+- **Rainham Social Club, Rainham, ME8 7PJ**.
+- **Entry fee £3**.
+- Fundraising for **My Shining Star**.
+- Pokémon, Magic: The Gathering and Yu-Gi-Oh! CCGs and trading, plus Beyblade and board games.
 
-The year is carried forward from the previous event page. 29 December 2026 is a Tuesday. The calendar download uses GMT, which is UK local time on this date. Tournament times, rules, admission details and a venue have not been invented.
+The time and venue match the existing repository's event page. The calendar download includes the same details and entry fee. Tournament start times and formats remain to be confirmed.
+
+## Games and tournaments
+
+There are **28 unique game-and-console entries across 10 consoles**. The tournament filter contains 14 games; the general-play filter contains 15. **Killer Instinct (Xbox One) is one entry available in both groups.** The GameCube EO and PlayStation 2 editions of Capcom vs SNK 2 are separate games on their respective consoles.
+
+The console-specific names **Super Bomberman**, **Super Bomberman 2** and **Crash Team Racing Nitro-Fueled** identify the SNES and PS4 editions in the supplied line-up. Wii Sports is now a general-play game; Rocket League and the original Street Fighter 2 have been removed from the available line-up. Street Fighter 2 Turbo and Super Street Fighter 2 are distinct entries.
+
+- Choose an illustrated console, then click a cover to insert a cartridge, disc or game card and load its preview.
+- Each game includes its developer, publisher, genre, first release year on that console and a synopsis.
+- Filter by tournament, general play or genre. Trophy badges identify tournament games throughout the page.
+- The three event cards highlight tournament games; “View all 14 tournament games” opens the complete filtered list.
+- Cover images and the Beyond the screen artwork are bundled under `assets/`.
+
+Video previews use the official YouTube player, with creator attribution, sound, pause and eject controls. They start muted and repeat unless reduced motion is enabled. They require an internet connection and an HTTP/HTTPS page; owners' settings, regional restrictions and browser settings can affect playback. The page offers a direct video link and retry option if a preview fails. Videos are embedded, not redistributed.
 
 ## Preview locally
 
-Extract the entire ZIP before opening the website. Opening `index.html` directly shows the page, artwork, animations and filters, but embedded YouTube playback needs the page to be served over HTTP or HTTPS. The site explains this and offers the original video link when opened as a local file.
-
-For a full local preview, open a terminal in the extracted folder and run:
+Extract the entire ZIP. In the folder containing `index.html`, run:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000 in your browser. Alternatively, upload the files to GitHub Pages. An internet connection is required for the videos; all other artwork, graphics, styling and interactions are bundled locally. Videos are loaded only after a game is selected. Browser autoplay rules may require pressing Play, even though sound starts muted.
+Open <http://localhost:8000>. On Windows, `python -m http.server 8000` may be the appropriate command. Keep the terminal open while previewing. Opening the HTML directly supports the page and filters, but embedded video playback requires the local server or hosted website.
 
-The site does not download or redistribute gameplay videos. It uses the official YouTube player with source links and creator attribution. Video owners, regional restrictions, privacy settings and content blockers can affect availability. If a video fails, the CRT offers a direct link and a retry button.
+## Update the existing GitHub repository
 
-## Publish on GitHub Pages
+Upload the **contents** of the ZIP into the existing folder that contains `index.html`, including the complete `assets` folder. Replace files with matching names. Keep the existing publishing branch, Pages settings and `CNAME` custom-domain file. The package includes the current `CNAME` value.
 
-1. Extract this ZIP.
-2. Upload **all the extracted files and the entire `assets` folder** to the root of your GitHub repository. Upload the contents, not the ZIP or an enclosing folder.
-3. Open the repository's **Settings → Pages**.
-4. Under **Build and deployment**, select **Deploy from a branch**.
-5. Choose your branch (usually `main`) and **/ (root)**, then save.
-6. GitHub will display the website address when deployment finishes.
-
-Keep these together:
-
-```text
-index.html
-styles.css
-app.js
-data.js
-consoles.js
-credits.html
-game-on-29-december.ics
-.nojekyll
-assets/
-```
-
-The README is optional on the live website. If replacing the previous single-file design, replace `index.html` and add all the new files and the assets folder. Relative paths support both a root domain and a GitHub repository subpath.
-
-Official GitHub guide: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+The deployment files are `index.html`, `styles.css`, `app.js`, `data.js`, `consoles.js`, `credits.html`, `rainham-gaming-29-december.ics`, `.nojekyll`, `CNAME` and `assets/`. This README is optional on the live website.
 
 ## Future updates
 
-- **Event text and tournament cards:** `index.html`.
-- **Game facts, console associations and video selection:** `data.js`.
-- **Colours, typography and responsive layout:** `styles.css`.
-- **Console illustrations:** `consoles.js`.
-- **Interactions and video handling:** `app.js`.
-- **Source attribution:** `credits.html`.
+- `index.html`: event details, tournament highlights and the no-JavaScript list.
+- `data.js`: console associations, game details, videos, tournament membership and `generalPlay` flags.
+- `consoles.js`: original console illustrations.
+- `app.js`: interactions and filters.
+- `styles.css`: presentation and responsive layout.
+- `credits.html`: artwork sources and video credits.
+- `rainham-gaming-29-december.ics`: downloadable event details; keep these consistent with the page.
 
-When the venue is confirmed, replace every `Location TBC` in `index.html` and update the `LOCATION` field in the calendar file. Update the title, page description, visible dates and calendar together if the schedule changes.
-
-To replace a video, edit its `videoId`, `videoCredit`, `videoTitle`, `start` and `clipLength` in `data.js`, and update the corresponding credit. Use a public video whose owner permits embedding. Start and clip length are in seconds.
+Release years refer to the first worldwide release on the console shown, not necessarily the UK release or original arcade release. Media sources and ownership credits appear on the credits page.
 
 ## Verification
 
-JavaScript syntax, all local asset paths, image decoding, event date and calendar formatting have been checked. Automated DOM checks exercise all 13 game selections, eight consoles, six filters, tournament markers, the insertion animation paths, playback controls, loop behavior, quick switching, eject, reduced motion and failure recovery. Video-control tests use a simulated player; they do not verify live playback.
+Automated checks passed for all 28 game selections, 10 console stations, seven filters, 14 tournament badges, 15 general-play selections, the entry-fee HTML structure and playback controls using a simulated player. All 32 referenced raster images decoded successfully; local links and calendar details were checked.
 
-The managed preview server was unavailable in the build environment. A visual browser check, mobile rendering check and live YouTube playback check remain unverified. Review the hosted page on desktop and mobile before announcing it.
+The new video IDs returned matching YouTube oEmbed metadata. This checks video metadata and available embed markup, not live playback. Browser preview infrastructure was unavailable during this update, so visual layout and live YouTube playback still need review on the hosted site.
 
-This package is ready to upload and has not been published to GitHub.
+This update is provided as files for upload; it has not been pushed to GitHub or published.
